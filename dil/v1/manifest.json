@@ -11,10 +11,10 @@
 			"locale": "tr",
 			"name": "Türkçe",
 			"english_name": "Turkish",
-			"revision": 3,
+			"revision": 4,
 			"file": "tr.json",
-			"size": 13758,
-			"sha256": "11f1f1213ed1d595dc9e2ac1e2c76bf6ccaa7b92fbe6b8c05cf8def7c2a136e3"
+			"size": 13776,
+			"sha256": "35c994bb7f7e8e2f7ee791e9abd82fc09dd10ea1810dab98d6bfbf78cd64713d"
 		}
 	]
 }

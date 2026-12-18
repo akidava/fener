@@ -1,4 +1,4 @@
-# Proje FENER — web sitesi ve dil paketleri
+# AFK Lantern Fighters (Proje FENER) — web sitesi ve dil paketleri
 
 Bu depo [akidava.github.io/fener](https://akidava.github.io/fener/) adresinde yayınlanan sabit siteyi içerir:
 
