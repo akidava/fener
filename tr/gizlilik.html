@@ -43,12 +43,14 @@
 			<li>Ödemeler Google Play Faturalandırma ile Google tarafından alınır. Kart ve fatura bilgilerin Google'da kalır.</li>
 			<li>Her satış için Google, Play Console'da bize sipariş bilgilerini (sipariş numarası, ürün, tutar, ülke, tarih ve iade durumu) gösterir. Bunları yalnızca satışı yerine getirmek, yasal (vergi ve muhasebe) yükümlülüklerimiz ve Kullanım Koşulları'ndaki iade kuralı için kullanır, yasal saklama süreleri boyunca saklarız.</li>
 			<li>Oyun, her satın almanın kimliğinin kendisini değil tek yönlü özetini (SHA-256), ürünü, tarihini ve iade durumunu kaydında tutar. Bu kayıt, <a href="kosullar.html#iadeler">Kullanım Koşulları'ndaki iade kuralının</a> (12 ay içinde üçüncü iadede ilerlemenin sıfırlanması) uygulanması içindir ve kayıtla birlikte cihazında ve Google hesabında durur.</li>
+			<li>Kristal paketi gibi tüketilebilir ürünlerin iadesi cihazdan görülemediği için, Google Play Developer API'nin iade listesine yalnızca “finansal verileri görüntüleme” izni olan bir hizmet hesabıyla günde bir kez bakılır. İade edilen satın almaların yalnızca kimlik özetleri (SHA-256) ve iade tarihleri, imzalı bir liste olarak sitemizde (akidava.github.io/fener/iade/) yayınlanır ve 400 gün tutulur. Bu özetler kimseyi tanımlamaz; oyun yalnızca kendi kaydındaki özetlerle karşılaştırır.</li>
 		</ul>
 	</section>
 	<section>
 		<h2>Oyun internete ne zaman bağlanır</h2>
 		<ul>
 			<li><strong>Saat doğrulama:</strong> Oyun açılınca ve açıkken aralıklarla saati doğrulamak için www.google.com ve akidava.github.io adreslerine içeriksiz HTTPS istekleri, time.google.com adresine bir NTP isteği gönderir. Bu isteklerde senin hakkında hiçbir bilgi gönderilmez; her internet bağlantısında olduğu gibi bu hizmetler cihazının IP adresini görür ve kendi gizlilik politikalarına göre işler.</li>
+			<li><strong>İade listesi:</strong> Oyun açılınca ve açıkken 6 saatte bir imzalı iade listesini akidava.github.io adresinden indirir; bu istekte de senin hakkında bilgi gönderilmez.</li>
 			<li><strong>Dil paketleri:</strong> Bir dili indirdiğinde ya da güncellediğinde oyun GitHub Pages'ten (akidava.github.io) sabit dosyalar indirir. GitHub IP adresi gibi temel teknik bilgileri <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Genel Gizlilik Bildirimi</a>'ne göre işler; bu kayıtlar bize ulaşmaz.</li>
 			<li><strong>Google Play:</strong> Giriş, bulut kayıt ve satın almalar için oyun Google Play hizmetleriyle konuşur.</li>
 		</ul>
@@ -56,7 +58,7 @@
 	</section>
 	<section>
 		<h2>Cihazında kalanlar</h2>
-		<p>Kaydının bir kopyası, ayarların (dil, ses, kare hızı) ve indirdiğin dil paketleri cihazında oyunun özel depolama alanında tutulur. Cihaz ayarlarına bağlı olarak Android bunları Google hesabındaki cihaz yedeğine ekleyebilir.</p>
+		<p>Kaydın cihazında ve Google hesabında şifreli (AES-256) ve değiştirilemez biçimde (HMAC-SHA256 mühürlü) tutulur. Kaydının bir kopyası, ayarların (dil, ses, kare hızı) ve indirdiğin dil paketleri cihazında oyunun özel depolama alanında tutulur. Cihaz ayarlarına bağlı olarak Android bunları Google hesabındaki cihaz yedeğine ekleyebilir.</p>
 	</section>
 	<section>
 		<h2>Hukuki dayanak</h2>

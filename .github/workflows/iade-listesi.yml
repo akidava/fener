@@ -1,0 +1,38 @@
+# AFK Lantern Fighters - imzalı iade listesi (günde bir kez).
+# Google Play'den iade edilen ödemeleri alır, yalnızca jeton özetlerini imzalı listeye yazar ve
+# GitHub Pages'te yayınlar (iade/v1/). Gizler: PLAY_SERVICE_ACCOUNT_JSON, IADE_IMZA_KEY.
+# Bu dosya özel depodaki site/.github/ kaynağından yayınlanır; burada elle değiştirme.
+name: İade listesi
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: iade-listesi
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Google Play'den iadeleri al ve listeyi imzala
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          IADE_IMZA_KEY: ${{ secrets.IADE_IMZA_KEY }}
+        run: python3 .github/scripts/iade_listesi.py --out iade/v1
+      - name: Değiştiyse yayınla
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add iade
+          if git diff --cached --quiet; then
+            echo "Yayında değişiklik yok."
+          else
+            git commit -q -m "iade listesi: $(date -u +%F)"
+            git push -q
+          fi

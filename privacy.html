@@ -43,12 +43,14 @@
 			<li>Payments are taken by Google through Google Play Billing. Your card and billing details stay with Google.</li>
 			<li>For each sale, Google shows us the order details in Play Console (order number, product, amount, country, date and refund status). We use them only to fulfil the sale, for our legal (tax and accounting) obligations and for the refund rule in the Terms of Use, and keep them for the legally required periods.</li>
 			<li>The game keeps in your save a one-way hash (SHA-256) of each purchase ID, not the ID itself, with the product, date and refund status. This record is used to apply the <a href="terms.html#refunds">refund rule in the Terms of Use</a> (progress is reset at the third refund within 12 months) and stays with your save on your device and Google account.</li>
+			<li>Because refunds of consumable products such as Crystal packs can't be seen from the device, the Google Play Developer API's list of voided purchases is checked once a day with a service account that only has the “view financial data” permission. Only the ID hashes (SHA-256) and refund dates of refunded purchases are published as a signed list on our site (akidava.github.io/fener/iade/) and kept for 400 days. These hashes identify no one; the game only compares them with the hashes in its own save.</li>
 		</ul>
 	</section>
 	<section>
 		<h2>When the game goes online</h2>
 		<ul>
 			<li><strong>Time check:</strong> When it opens, and from time to time while it runs, the game sends empty HTTPS requests to www.google.com and akidava.github.io and an NTP request to time.google.com to check the time. No information about you is sent; as with any connection, these services see your device's IP address and handle it under their own privacy policies.</li>
+			<li><strong>Refund list:</strong> When it opens, and every 6 hours while it runs, the game downloads the signed refund list from akidava.github.io; no information about you is sent with this request either.</li>
 			<li><strong>Language packs:</strong> When you download or update a language, the game downloads static files from GitHub Pages (akidava.github.io). GitHub handles basic technical data such as your IP address under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>; those logs don't reach us.</li>
 			<li><strong>Google Play:</strong> The game talks to Google Play services for sign-in, cloud saves and purchases.</li>
 		</ul>
@@ -56,7 +58,7 @@
 	</section>
 	<section>
 		<h2>What stays on your device</h2>
-		<p>A copy of your save, your settings (language, sound, frame rate) and the language packs you downloaded are kept in the game's private storage on your device. Depending on your device settings, Android may include them in your device backup on your Google account.</p>
+		<p>Your save is kept encrypted (AES-256) and tamper-proof (sealed with HMAC-SHA256) on your device and your Google account. A copy of your save, your settings (language, sound, frame rate) and the language packs you downloaded are kept in the game's private storage on your device. Depending on your device settings, Android may include them in your device backup on your Google account.</p>
 	</section>
 	<section>
 		<h2>Legal basis</h2>
