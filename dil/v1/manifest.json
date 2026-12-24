@@ -11,10 +11,17 @@
 			"locale": "tr",
 			"name": "Türkçe",
 			"english_name": "Turkish",
-			"revision": 8,
+			"revision": 9,
 			"file": "tr.json",
-			"size": 27795,
-			"sha256": "5286b8819caed704f9ecb823ef45118f681d568ae143d2ae52907e4f3e513870"
+			"size": 32032,
+			"sha256": "0f32cc64f58965537a58596c7ecb0d0fc54d987ad2d1f1fb1096c3291e3689a7"
 		}
-	]
+	],
+	"terms": {
+		"version": 2.0,
+		"summary": {
+			"en": "New: how changes to these terms are announced and accepted, closing the account if you don't accept (progress kept for 30 days), and that not updating the game doesn't exempt you from new terms.",
+			"tr": "Yeni: koşul değişikliklerinin nasıl duyurulup onaylandığı, onaylamazsan hesabın kapatılması (ilerleme 30 gün saklanır) ve oyunu güncellememenin yeni koşullardan muaf tutmadığı."
+		}
+	}
 }
