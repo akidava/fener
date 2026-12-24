@@ -2,7 +2,7 @@
 """AFK Lantern Fighters - imzalı iade listesi.
 
 Google Play Developer API'nin "voided purchases" listesinden (son 30 gün) iade edilen ödemeleri alır,
-her satın alma jetonunun yalnızca SHA-256 özetini ve iade anını listeye ekler (400 gün saklanır),
+her satın alma jetonunun yalnızca SHA-256 özetini ve iade anını listeye ekler (90 gün saklanır),
 listeyi Akidava'nın iade anahtarıyla RSA-SHA256 olarak imzalar: iade/v1/list.json ve list.json.sig.
 Oyun listeyi GitHub Pages'ten indirir, imzayı gömülü açık anahtarla doğrular ve ödeme kaydındaki
 özetlerle eşleşen ödemelere Kullanım Koşulları'ndaki iade kuralını uygular.
@@ -28,7 +28,8 @@ import urllib.parse
 import urllib.request
 
 PACKAGE = "com.akidava.lantern"
-KEEP_DAYS = 400
+# Oyun iadeyi görünce oyuncunun kendi kaydına yazar; liste yalnızca ona ulaşacak kadar tutulur.
+KEEP_DAYS = 90
 WINDOW_DAYS = 29
 REWRITE_DAYS = 7
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
