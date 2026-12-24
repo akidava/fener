@@ -24,6 +24,7 @@ jobs:
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           IADE_IMZA_KEY: ${{ secrets.IADE_IMZA_KEY }}
+          IADE_DUZELTME: ${{ secrets.IADE_DUZELTME }}
         run: python3 .github/scripts/iade_listesi.py --out iade/v1
       - name: Değiştiyse yayınla
         run: |

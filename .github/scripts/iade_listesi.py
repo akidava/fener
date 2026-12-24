@@ -7,9 +7,16 @@ listeyi Akidava'nın iade anahtarıyla RSA-SHA256 olarak imzalar: iade/v1/list.j
 Oyun listeyi GitHub Pages'ten indirir, imzayı gömülü açık anahtarla doğrular ve ödeme kaydındaki
 özetlerle eşleşen ödemelere Kullanım Koşulları'ndaki iade kuralını uygular.
 
+Yalnızca oyuncunun geri aldığı ödemeler sayılır (Kullanım Koşulları, 1. bölüm). Bizim yaptığımız iade, teslim
+edilmemiş ya da ayıplı içerik, izinsiz ödeme ve teslimi onaylanmadığı için Google'ın geri verdiği ödeme
+listeye girmez. Yanlış sayılan bir iade IADE_DUZELTME gizine sipariş numarası yazılarak düzeltilir; listede
+iade anı 0 olur ve oyun onu sayımdan çıkarır. Google iadeyi 30 gün gösterir; daha eskisi için sipariş numarası
+yerine listedeki özet yazılır (Play Console'daki iade anıyla bulunur; 90 günden eskisi deponun geçmişindedir).
+
 Gizler (ortam değişkeni):
   PLAY_SERVICE_ACCOUNT_JSON  Play Console'da yalnızca "Finansal verileri görüntüle" izni olan hizmet hesabı
   IADE_IMZA_KEY              iade listesi gizli imza anahtarı (PEM)
+  IADE_DUZELTME              isteğe bağlı: sayımdan çıkarılacak sipariş numaraları ya da özetler (boşlukla ayrılır)
 
 Yalnızca Python standart kütüphanesi ve openssl komutu kullanılır.
 Deneme: --voided-file örnek.json (API yerine dosyadan okur).
@@ -32,6 +39,9 @@ PACKAGE = "com.akidava.lantern"
 KEEP_DAYS = 90
 WINDOW_DAYS = 29
 REWRITE_DAYS = 7
+# voidedSource 1: geliştirici. voidedReason 2: teslim edilmedi, 3: ayıplı, 5: hile, 8: teslimi onaylanmadı.
+DEVELOPER = 1
+UNCOUNTED_REASONS = {2, 3, 5, 8}
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{package}/purchases/voidedpurchases"
 
@@ -85,19 +95,30 @@ def fetch_voided(token: str) -> list:
         params["token"] = next_page
 
 
-def merge(existing: list, voided: list, now: int) -> list:
-    by_id = {str(e["id"]): int(e["at"]) for e in existing if "id" in e and "at" in e}
+def merge(existing: list, voided: list, now: int, corrections: frozenset = frozenset()) -> list:
+    by_id = {str(e["id"]): dict(e) for e in existing if "id" in e and "at" in e}
+    for digest in corrections:
+        if len(digest) == 64 and int(by_id.get(digest, {"at": 1})["at"]) > 0:
+            by_id[digest] = {"id": digest, "at": 0, "fixed": now}
     for item in voided:
         purchase_token = item.get("purchaseToken")
         if not purchase_token:
             continue
         digest = hashlib.sha256(purchase_token.encode("utf-8")).hexdigest()
+        old = by_id.get(digest)
+        if item.get("orderId") in corrections:
+            if old is None or int(old["at"]) > 0:
+                by_id[digest] = {"id": digest, "at": 0, "fixed": now}
+            continue
+        if item.get("voidedSource") == DEVELOPER or item.get("voidedReason") in UNCOUNTED_REASONS:
+            continue
+        if old is not None and int(old["at"]) == 0:
+            continue
         at = int(item.get("voidedTimeMillis", now * 1000)) // 1000
-        by_id[digest] = min(by_id.get(digest, at), at)
+        by_id[digest] = {"id": digest, "at": min(int(old["at"]) if old else at, at)}
     cutoff = now - KEEP_DAYS * 86400
-    return sorted(
-        ({"id": key, "at": at} for key, at in by_id.items() if at >= cutoff), key=lambda e: (e["at"], e["id"])
-    )
+    kept = [e for e in by_id.values() if int(e["at"] or e.get("fixed", 0)) >= cutoff]
+    return sorted(kept, key=lambda e: (int(e["at"]), e["id"]))
 
 
 def main() -> int:
@@ -128,7 +149,8 @@ def main() -> int:
         with open(list_path, encoding="utf-8") as handle:
             old = json.load(handle)
         existing, generated = old.get("voided", []), int(old.get("generated", 0))
-    entries = merge(existing, voided, now)
+    corrections = frozenset(os.environ.get("IADE_DUZELTME", "").split())
+    entries = merge(existing, voided, now, corrections)
     if entries == existing and now - generated < REWRITE_DAYS * 86400:
         print(f"Değişiklik yok ({len(entries)} kayıt).")
         return 0
