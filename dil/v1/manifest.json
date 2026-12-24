@@ -11,17 +11,17 @@
 			"locale": "tr",
 			"name": "Türkçe",
 			"english_name": "Turkish",
-			"revision": 17,
+			"revision": 18,
 			"file": "tr.json",
-			"size": 50433,
-			"sha256": "1dfbd071cca4e053c353a70de5e6cc17e50747c499b00b8c6e1cfcd416ebeca6"
+			"size": 51763,
+			"sha256": "5743684653dc283777e5a1fc4d9cf03c12b37f3b81be3a9fd43caa94d9f4fb9f"
 		}
 	],
 	"terms": {
-		"version": 2.0,
+		"version": 3.0,
 		"summary": {
-			"en": "New: how changes to these terms are announced and accepted, closing the account if you don't accept (progress kept for 30 days), and that not updating the game doesn't exempt you from new terms.",
-			"tr": "Yeni: koşul değişikliklerinin nasıl duyurulup onaylandığı, onaylamazsan hesabın kapatılması (ilerleme 30 gün saklanır) ve oyunu güncellememenin yeni koşullardan muaf tutmadığı."
+			"en": "The automatic reset after three refunds is gone. If three payments are refunded within 12 months, we review the case; after a warning and 14 days to object, your progress can go back to the moment before a refunded purchase. Purchases that were not refunded stay yours. Also new: which refunds don't count, the company's address and phone number, parental permission for under-18s.",
+			"tr": "Üç iadede otomatik sıfırlama kalktı. 12 ayda üç ödemen iade edilirse durum incelenir; uyarıdan ve 14 günlük itiraz süresinden sonra ilerlemen, iade edilen satın almadan önceki ana döndürülebilir. İade edilmemiş satın almaların sende kalır. Ayrıca yeni: hangi iadelerin sayılmadığı, şirketin adresi ve telefonu, 18 yaş altı için veli izni."
 		}
 	}
 }
