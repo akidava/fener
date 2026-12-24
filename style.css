@@ -13,7 +13,7 @@
 html { color-scheme: dark; }
 body {
 	margin: 0;
-	background: linear-gradient(#141a2b 0, #2b3556 340px, var(--bg) 340px);
+	background: linear-gradient(#141a2b 0, #2b3556 300px, var(--bg) 700px);
 	color: var(--text);
 	font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -24,10 +24,10 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .brand img { width: 40px; height: 40px; image-rendering: pixelated; border-radius: 8px; }
 .lang a { margin-left: 12px; color: var(--muted); }
 .lang a[aria-current] { color: var(--accent); font-weight: 600; text-decoration: none; }
-.hero { display: grid; grid-template-columns: 1fr 220px; gap: 28px; align-items: center; padding: 36px 0 28px; }
+.hero { display: grid; grid-template-columns: 1fr 270px; gap: 36px; align-items: center; padding: 36px 0 28px; }
 .hero h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; color: var(--accent); }
 .hero p { color: var(--muted); margin: 0 0 12px; }
-.hero img { width: 220px; image-rendering: pixelated; border: 2px solid var(--border); border-radius: 10px; }
+.hero img { width: 270px; height: auto; border: 2px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgb(0 0 0 / 45%); }
 .badge { display: inline-block; padding: 4px 12px; border: 1px solid var(--accent-dark); border-radius: 999px; color: var(--accent); font-size: 0.9rem; }
 section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 0 0 18px; }
 section h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--accent); }
@@ -38,5 +38,5 @@ li { margin: 4px 0; }
 footer { padding: 18px 20px 40px; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 620px) {
 	.hero { grid-template-columns: 1fr; }
-	.hero img { width: 180px; margin: 0 auto; display: block; }
+	.hero img { width: min(270px, 80%); margin: 0 auto; display: block; }
 }
